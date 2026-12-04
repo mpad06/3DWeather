@@ -9,7 +9,7 @@ const CLEAR_VISIBILITY = 20000
 /** At this visibility (metres) and below the fog has its full strength. */
 const DENSE_FOG_VISIBILITY = 1000
 /** Strongest blend towards the fog colour. Below 1, so the map never disappears completely. */
-const MAX_FOG = 0.9
+const MAX_FOG = 0.85
 /**
  * The fog reaches about two thirds of its strength at this multiple of the
  * visibility. The factor is a design choice: with 1 the city would already

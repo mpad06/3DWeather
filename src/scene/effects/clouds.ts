@@ -36,9 +36,9 @@ type LayerConfig = {
  * and use larger clouds, because they are seen from further away.
  */
 const LAYERS: LayerConfig[] = [
-  { cover: 'cloudCoverLow', count: 50, height: 2100, spread: 14000, size: 2600, alpha: 1 },
-  { cover: 'cloudCoverMid', count: 40, height: 3600, spread: 28000, size: 6000, alpha: 0.9 },
-  { cover: 'cloudCoverHigh', count: 30, height: 5600, spread: 50000, size: 13000, alpha: 0.55 },
+  { cover: 'cloudCoverLow', count: 42000, height: 900, spread: 70000, size: 2600, alpha: 1 },
+  { cover: 'cloudCoverMid', count: 30000, height: 4000, spread: 14000, size: 6000, alpha: 0.9 },
+  { cover: 'cloudCoverHigh', count: 10000, height: 10000, spread: 10000, size: 13000, alpha: 0.55 },
 ]
 
 /**
