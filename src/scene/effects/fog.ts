@@ -16,8 +16,8 @@ const MAX_FOG = 0.85
  * vanish in light haze, because the camera starts several kilometres away.
  */
 const RANGE_FACTOR = 2
-/** Humidity (%) above which the air becomes hazy even with a good visibility value. */
-const HAZE_HUMIDITY = 85
+/** Humidity (%) above which the air counts as hazy when the forecast has no visibility value. */
+const HAZE_HUMIDITY = 95
 
 /** Fog colours as red, green, blue (0–1). Night fog is dark grey, not black: a city lights it from below. */
 const DAY_FOG_COLOR = new Cartesian3(0.8, 0.83, 0.86)
@@ -62,15 +62,24 @@ const FOG_SHADER = `
 `
 
 /**
- * The visibility the scene should show, in metres. It starts with the value
- * of the forecast and is reduced by very humid air and by the fog codes.
+ * The visibility the scene should show, in metres.
+ * - If the forecast has a visibility value, it is used as it is: it already
+ *   includes the effect of humid air.
+ * - If not (the DWD ICON model has none), the air is assumed to be clear,
+ *   with a light haze only in very humid air.
+ * - The fog codes always mean dense fog.
  */
 function effectiveVisibility(weather: HourlyWeather): number {
-  let visibility = weather.visibility
-  if (weather.humidity > HAZE_HUMIDITY) {
-    // 85 % humidity: unchanged … 100 % humidity: only 60 % of the visibility
-    const haze = (weather.humidity - HAZE_HUMIDITY) / (100 - HAZE_HUMIDITY)
-    visibility *= lerp(1, 0.6, haze)
+  let visibility: number
+  if (weather.visibility !== null) {
+    visibility = weather.visibility
+  } else {
+    visibility = CLEAR_VISIBILITY
+    if (weather.humidity > HAZE_HUMIDITY) {
+      // 95 % humidity: clear … 100 % humidity: only 60 % of the clear-air value
+      const haze = (weather.humidity - HAZE_HUMIDITY) / (100 - HAZE_HUMIDITY)
+      visibility *= lerp(1, 0.6, haze)
+    }
   }
   // WMO codes 45 and 48 mean fog, which is defined as visibility below 1 km.
   if (isFogCode(weather.weatherCode)) {

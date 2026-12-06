@@ -19,8 +19,9 @@ export function formatTemperature(celsius: number): string {
   return `${formatNumber(Math.round(celsius) + 0)}°`
 }
 
-/** 700 → "700 m", 8740 → "8,7 km", 24000 → "24 km" */
-export function formatVisibility(metres: number): string {
+/** 700 → "700 m", 8740 → "8,7 km", 24000 → "24 km", null (no value) → "–" */
+export function formatVisibility(metres: number | null): string {
+  if (metres === null) return '–'
   if (metres < 1000) return `${formatNumber(Math.round(metres / 10) * 10)} m`
   if (metres < 10000) return `${formatNumber(metres / 1000, 1)} km`
   return `${formatNumber(metres / 1000)} km`

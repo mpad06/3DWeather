@@ -39,7 +39,6 @@ const BLENDED_FIELDS = [
   'cloudCoverLow',
   'cloudCoverMid',
   'cloudCoverHigh',
-  'visibility',
   'windSpeed',
   'windGusts',
   'daylight',
@@ -75,6 +74,11 @@ export function interpolateWeather(hours: HourlyWeather[], position: number): Ho
     result[field] = lerp(from[field], to[field], t)
   }
   result.windDirection = lerpAngle(from.windDirection, to.windDirection, t)
+  // Visibility may be missing (null): it is only blended if both hours have a value.
+  result.visibility =
+    from.visibility !== null && to.visibility !== null
+      ? lerp(from.visibility, to.visibility, t)
+      : null
 
   // Local time label: replace the minutes of "2026-11-11T14:00" → "…T14:15"
   const minutes = String(Math.floor(t * 60)).padStart(2, '0')

@@ -30,8 +30,11 @@ export type HourlyWeather = {
   cloudCoverMid: number
   /** Cloud cover of the high layer (above about 6 km) in % */
   cloudCoverHigh: number
-  /** Visibility in m */
-  visibility: number
+  /**
+   * Visibility in m, or null if the forecast model provides none.
+   * The DWD ICON model used by this app has no visibility, so it is null there.
+   */
+  visibility: number | null
   /** Wind speed 10 m above ground in km/h */
   windSpeed: number
   /** Direction the wind comes FROM in degrees (0 = north, 90 = east) */

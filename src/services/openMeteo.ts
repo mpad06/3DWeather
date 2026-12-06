@@ -128,7 +128,9 @@ function toForecast(data: OpenMeteoResponse): Forecast {
     cloudCoverLow: at(hourly.cloud_cover_low, i),
     cloudCoverMid: at(hourly.cloud_cover_mid, i),
     cloudCoverHigh: at(hourly.cloud_cover_high, i),
-    visibility: at(hourly.visibility, i),
+    // Not provided by the ICON model. It stays null instead of becoming 0,
+    // because 0 would mean "no visibility at all", i.e. the densest fog.
+    visibility: hourly.visibility[i] ?? null,
     windSpeed: at(hourly.wind_speed_10m, i),
     windDirection: at(hourly.wind_direction_10m, i),
     windGusts: at(hourly.wind_gusts_10m, i),
