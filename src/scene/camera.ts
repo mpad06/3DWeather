@@ -1,15 +1,15 @@
 import { Cartesian3, Math as CesiumMath, Matrix4, Transforms, type Viewer } from 'cesium'
 
 /** Height of the camera above the ground of the location, in metres. */
-const CAMERA_HEIGHT = 1500
+const CAMERA_HEIGHT = 700
 /** Horizontal distance between camera and location, in metres. */
 const CAMERA_DISTANCE = 5500
 /**
- * Tilt of the camera: negative values look down. With -9° the horizon and a
+ * Tilt of the camera: negative values look down. With -6° the horizon and a
  * band of sky stay in the picture, which a weather scene needs (clouds, sky
  * colour), while the location lies in the lower half of the view.
  */
-const CAMERA_PITCH = CesiumMath.toRadians(-9)
+const CAMERA_PITCH = CesiumMath.toRadians(-6)
 /** Duration of the camera flight in seconds. */
 const FLIGHT_SECONDS = 3
 

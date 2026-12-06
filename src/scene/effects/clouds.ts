@@ -29,16 +29,16 @@ type LayerConfig = {
 }
 
 /*
- * All layers lie above the camera (1500 m), so the clouds appear in the sky
+ * All layers lie above the camera (700 m), so the clouds appear in the sky
  * and never hide the city. Real mid and high clouds are higher (up to 12 km);
  * the heights are compressed so that all three layers are visible in the
  * band of sky above the horizon. Layers that are further up are spread wider
  * and use larger clouds, because they are seen from further away.
  */
 const LAYERS: LayerConfig[] = [
-  { cover: 'cloudCoverLow', count: 42000, height: 900, spread: 70000, size: 2600, alpha: 1 },
-  { cover: 'cloudCoverMid', count: 30000, height: 4000, spread: 14000, size: 6000, alpha: 0.9 },
-  { cover: 'cloudCoverHigh', count: 10000, height: 10000, spread: 10000, size: 13000, alpha: 0.55 },
+  { cover: 'cloudCoverLow', count: 42000, height: 1200, spread: 70000, size: 2600, alpha: 1 },
+  { cover: 'cloudCoverMid', count: 30000, height: 4400, spread: 14000, size: 6000, alpha: 0.9 },
+  { cover: 'cloudCoverHigh', count: 10000, height: 10500, spread: 10000, size: 13000, alpha: 0.55 },
 ]
 
 /**
