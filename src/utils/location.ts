@@ -20,15 +20,6 @@ export function weatherPathForCity(city: City): string {
 }
 
 /**
- * Link to the weather view of a GPS position: /weather?lat=49.489&lon=8.467
- * Three decimals are about 100 m – exact enough for weather, and the link
- * does not reveal the precise address when it is shared.
- */
-export function weatherPathForPosition(lat: number, lon: number): string {
-  return `/weather?lat=${lat.toFixed(3)}&lon=${lon.toFixed(3)}`
-}
-
-/**
  * Converts a URL parameter into a number inside [min, max].
  * Returns null for a missing, empty, non-numeric or out-of-range value.
  * (The empty check matters because Number('') would be 0.)

@@ -1,11 +1,7 @@
-import { useNavigate } from 'react-router-dom'
 import { Attribution } from '../components/Attribution'
 import { CityList } from '../components/CityList'
 import { HowItWorks } from '../components/HowItWorks'
-import { LocateButton } from '../components/LocateButton'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import type { Coordinates } from '../hooks/useGeolocation'
-import { weatherPathForPosition } from '../utils/location'
 import styles from './LandingPage.module.css'
 
 /**
@@ -15,11 +11,6 @@ import styles from './LandingPage.module.css'
  */
 export default function LandingPage() {
   useDocumentTitle('48-Stunden-Vorhersage in 3D')
-  const navigate = useNavigate()
-
-  function handleLocate(position: Coordinates) {
-    navigate(weatherPathForPosition(position.lat, position.lon))
-  }
 
   return (
     <div className={styles.page}>
@@ -43,9 +34,6 @@ export default function LandingPage() {
             Die Vorhersage des Deutschen Wetterdienstes als 3D-Szene: Sieh zu, wie Wolken, Regen,
             Schnee und Nebel über deiner Stadt aufziehen.
           </p>
-          <div className={styles.actions}>
-            <LocateButton onLocate={handleLocate} />
-          </div>
         </header>
 
         <CityList />

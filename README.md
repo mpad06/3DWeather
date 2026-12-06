@@ -1,6 +1,6 @@
 # 3D Wetter
 
-A 3D weather app for Germany. Pick a city or use your GPS position, and the app shows the
+A 3D weather app for Germany. Pick a city from the list, and the app shows the
 48-hour forecast of the German Weather Service (DWD) as a 3D scene: clouds, rain, snow, fog,
 wind and daylight change as you move along a timeline.
 
@@ -10,8 +10,7 @@ Portfolio exam project for the module "Web-Programmierung" (DHBW).
 
 ## Features
 
-- **Landing page** that explains the app, with a list of all 52 cities and a
-  "use my location" button
+- **Landing page** that explains the app, with a list of all 52 cities
 - **Weather view** with a full-screen 3D globe (CesiumJS), a panel with all values of the
   selected hour, and a 48-hour timeline with a temperature and precipitation chart
 - **Playback**: the timeline can run like a film (1×, 2×, 4×); values are interpolated between

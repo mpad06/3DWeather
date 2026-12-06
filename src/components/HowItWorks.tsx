@@ -3,7 +3,7 @@ import styles from './HowItWorks.module.css'
 const STEPS = [
   {
     title: 'Ort wählen',
-    text: 'Wähle eine von 52 Städten aus der Liste oder verwende deinen aktuellen Standort.',
+    text: 'Wähle eine von 52 Städten aus der Liste.',
   },
   {
     title: '3D-Szene erkunden',
