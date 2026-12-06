@@ -12,7 +12,7 @@ Portfolio exam project for the module "Web-Programmierung" (DHBW).
 
 - **Landing page** that explains the app, with a list of all 52 cities
 - **Weather view** with a full-screen 3D globe (CesiumJS), a panel with all values of the
-  selected hour, and a 48-hour timeline with a temperature and precipitation chart
+  selected hour, and a 48-hour timeline slider
 - **Playback**: the timeline can run like a film (1×, 2×, 4×); values are interpolated between
   the forecast hours, so the 3D weather changes gradually
 - **Weather effects**: three cloud layers, rain and snow particles, fog, a darker sky under

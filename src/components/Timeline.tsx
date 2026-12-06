@@ -1,12 +1,9 @@
-import { useMemo, type CSSProperties, type KeyboardEvent } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 import type { PlaybackSpeed } from '../hooks/useTimelinePlayback'
 import type { HourlyWeather } from '../types/weather'
 import { formatDayLong, formatTemperature, formatTime, formatWeekdayShort } from '../utils/format'
-import { buildTimelineTicks } from '../utils/timelineTicks'
 import { describeWeatherCode } from '../utils/weatherCodes'
 import { PlaybackControls } from './PlaybackControls'
-import { TimelineChart } from './TimelineChart'
-import { TimelineIcons, TimelineLabels } from './TimelineTicks'
 import styles from './Timeline.module.css'
 
 type TimelineProps = {
@@ -24,7 +21,7 @@ type TimelineProps = {
 }
 
 /**
- * The 48-hour timeline: playback controls, chart, slider and labels.
+ * The 48-hour timeline: playback controls and a slider.
  * It has no state of its own – the parent owns the position and gets every
  * user action through the on… callbacks (controlled component).
  */
@@ -40,7 +37,6 @@ export function Timeline({
   onSpeedChange,
 }: TimelineProps) {
   const lastIndex = hours.length - 1
-  const ticks = useMemo(() => buildTimelineTicks(hours), [hours])
   const condition = describeWeatherCode(weather.weatherCode)
 
   // Keyboard shortcuts while the focus is anywhere inside the timeline
@@ -76,36 +72,21 @@ export function Timeline({
         <p className={styles.hint}>Tastatur: ← → Stunde wechseln · Leertaste Abspielen</p>
       </div>
 
-      <div className={styles.track}>
-        {/* Indented by half a thumb width, so hour positions match the slider thumb.
-            This overview is hidden on very low screens (phone held sideways). */}
-        <div className={`${styles.aligned} ${styles.overview}`}>
-          <TimelineIcons ticks={ticks} />
-          <TimelineChart
-            hours={hours}
-            position={position}
-            selectedTemperature={weather.temperature}
-          />
-        </div>
-        <input
-          type="range"
-          className={styles.slider}
-          min={0}
-          max={lastIndex}
-          // The small step lets the thumb glide during playback. Input from the
-          // user is rounded below, so dragging still moves hour by hour.
-          step={0.01}
-          value={position}
-          onChange={(event) => onSeek(Math.round(Number(event.target.value)))}
-          aria-label="Zeitpunkt der Vorhersage"
-          aria-valuetext={`${formatDayLong(weather.time)}, ${formatTime(weather.time)} Uhr: ${condition.label}, ${formatTemperature(weather.temperature)}`}
-          // Custom property for the filled part of the track (see CSS)
-          style={{ '--progress': `${(position / lastIndex) * 100}%` } as CSSProperties}
-        />
-        <div className={styles.aligned}>
-          <TimelineLabels ticks={ticks} />
-        </div>
-      </div>
+      <input
+        type="range"
+        className={styles.slider}
+        min={0}
+        max={lastIndex}
+        // The small step lets the thumb glide during playback. Input from the
+        // user is rounded below, so dragging still moves hour by hour.
+        step={0.01}
+        value={position}
+        onChange={(event) => onSeek(Math.round(Number(event.target.value)))}
+        aria-label="Zeitpunkt der Vorhersage"
+        aria-valuetext={`${formatDayLong(weather.time)}, ${formatTime(weather.time)} Uhr: ${condition.label}, ${formatTemperature(weather.temperature)}`}
+        // Custom property for the filled part of the track (see CSS)
+        style={{ '--progress': `${(position / lastIndex) * 100}%` } as CSSProperties}
+      />
     </section>
   )
 }

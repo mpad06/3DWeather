@@ -27,24 +27,12 @@
   color: var(--color-text-muted);
 }
 
-.track {
-  /* Diameter of the slider thumb, shared by the slider and .aligned */
-  --thumb: 1.5rem;
-  --track-height: 0.375rem;
-}
-
-/*
- * A range input moves the centre of its thumb from half a thumb width after
- * the left edge to half a thumb width before the right edge. Chart, icons
- * and labels get the same inset, so "hour 12" is at the same x everywhere.
- */
-.aligned {
-  margin: 0 calc(var(--thumb) / 2);
-}
-
 /* ---- Slider: the native look is removed and rebuilt for all browsers ---- */
 
 .slider {
+  /* Diameter of the thumb and thickness of the visible track */
+  --thumb: 1.5rem;
+  --track-height: 0.375rem;
   display: block;
   width: 100%;
   /* Tall touch area, although the visible track is thin */
@@ -127,16 +115,5 @@
 @media (hover: hover) and (pointer: fine) {
   .slider {
     height: 2rem;
-  }
-}
-
-/* Very low screens: keep only the controls, the slider and its labels */
-@media (max-height: 34rem) {
-  .overview {
-    display: none;
-  }
-
-  .timeline {
-    gap: 0;
   }
 }
