@@ -12,9 +12,6 @@ dist
 dist-ssr
 *.local
 
-# Local environment variables (contain the personal Cesium ion token)
-
-
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
