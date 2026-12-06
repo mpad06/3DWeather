@@ -75,10 +75,6 @@
   margin-top: var(--space-4);
 }
 
-.or {
-  font-size: var(--font-size-s);
-  color: var(--color-text-muted);
-}
 
 .footer {
   display: flex;

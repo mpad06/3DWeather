@@ -1,0 +1,36 @@
+.section {
+  width: 100%;
+}
+
+.title {
+  margin-bottom: var(--space-5);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+/* The browser splits the list into columns: two on phones, four on wider screens */
+.list {
+  columns: 2;
+  column-gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .list {
+    columns: 4;
+  }
+}
+
+/* Each link is at least as tall as a finger needs to hit it */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--color-text);
+}
+
+.link:hover {
+  color: var(--color-accent);
+}

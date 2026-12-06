@@ -10,10 +10,8 @@ Portfolio exam project for the module "Web-Programmierung" (DHBW).
 
 ## Features
 
-- **Landing page** that explains the app, with a city search (52 locations) and a
+- **Landing page** that explains the app, with a list of all 52 cities and a
   "use my location" button
-- **Search with validation**: autocomplete, tolerant of umlaut spellings ("munchen",
-  "muenchen" and "München" all work), keyboard navigation, inline error for unknown cities
 - **Weather view** with a full-screen 3D globe (CesiumJS), a panel with all values of the
   selected hour, and a 48-hour timeline with a temperature and precipitation chart
 - **Playback**: the timeline can run like a film (1×, 2×, 4×); values are interpolated between
@@ -100,7 +98,7 @@ src/
   main.tsx              Entry point: renders <App /> into the page
   App.tsx               Router setup only (routes, lazy loading, error boundary)
   pages/                One component per route
-    LandingPage.tsx       /         explanation, search, GPS button
+    LandingPage.tsx       /         explanation, city list, GPS button
     WeatherPage.tsx       /weather  URL → location → forecast → loading/error/view
     NotFoundPage.tsx      *         every other address
   components/           Reusable UI components, each with its CSS Module next to it
@@ -109,7 +107,7 @@ src/
     WeatherHud.tsx        values of the selected hour
     Timeline.tsx          slider, labels and keyboard control
     TimelineChart.tsx     hand-built SVG chart
-    SearchBar.tsx         city search with validation
+    CityList.tsx          list of all cities as links
     LocateButton.tsx      GPS button
     ...                   smaller parts (icons, notices, spinner, error message)
   hooks/                Custom hooks

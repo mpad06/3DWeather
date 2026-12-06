@@ -1,13 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { Attribution } from '../components/Attribution'
+import { CityList } from '../components/CityList'
 import { HowItWorks } from '../components/HowItWorks'
 import { LocateButton } from '../components/LocateButton'
-import { PopularCities } from '../components/PopularCities'
-import { SearchBar } from '../components/SearchBar'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import type { Coordinates } from '../hooks/useGeolocation'
-import type { City } from '../types/city'
-import { weatherPathForCity, weatherPathForPosition } from '../utils/location'
+import { weatherPathForPosition } from '../utils/location'
 import styles from './LandingPage.module.css'
 
 /**
@@ -18,10 +16,6 @@ import styles from './LandingPage.module.css'
 export default function LandingPage() {
   useDocumentTitle('48-Stunden-Vorhersage in 3D')
   const navigate = useNavigate()
-
-  function handleCitySelect(city: City) {
-    navigate(weatherPathForCity(city))
-  }
 
   function handleLocate(position: Coordinates) {
     navigate(weatherPathForPosition(position.lat, position.lon))
@@ -50,14 +44,12 @@ export default function LandingPage() {
             Schnee und Nebel über deiner Stadt aufziehen.
           </p>
           <div className={styles.actions}>
-            <SearchBar onSelect={handleCitySelect} />
-            <span className={styles.or}>oder</span>
             <LocateButton onLocate={handleLocate} />
           </div>
         </header>
 
+        <CityList />
         <HowItWorks />
-        <PopularCities />
       </main>
 
       <footer className={styles.footer}>
