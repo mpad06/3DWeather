@@ -27,14 +27,14 @@ export function useTimelinePlayback(hourCount: number) {
   const [position, setPosition] = useState(0)
   // What the user asked for; see isPlaying below for what is really happening
   const [playRequested, setPlayRequested] = useState(false)
-  const [speed, setSpeed] = useState<PlaybackSpeed>(1)
+  const [speed, setSpeed] = useState<PlaybackSpeed>(1) // Playback speed set to 1 hour per second by default
 
   // Derived instead of stored: playback stops by itself at the last hour.
   const atEnd = position >= lastHour
   const isPlaying = playRequested && !atEnd
 
   useEffect(() => {
-    if (!isPlaying) return
+    if (!isPlaying) return // Automatic EXIT at !isPlaying, ELSE:
 
     let lastTick = performance.now()
     const timer = window.setInterval(() => {

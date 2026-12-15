@@ -64,8 +64,8 @@ export function interpolateWeather(hours: HourlyWeather[], position: number): Ho
   const t = clamped - index
 
   const from = hours[index]
-  if (t === 0) return from
-  const to = hours[index + 1]
+  if (t === 0) return from      //if t === 0, return the forecast hour unchanged
+  const to = hours[index + 1] 
 
   // Weather code and day/night cannot be blended: use the nearer hour.
   const result: HourlyWeather = { ...(t < 0.5 ? from : to) }
@@ -76,7 +76,7 @@ export function interpolateWeather(hours: HourlyWeather[], position: number): Ho
   result.windDirection = lerpAngle(from.windDirection, to.windDirection, t)
   // Visibility may be missing (null): it is only blended if both hours have a value.
   result.visibility =
-    from.visibility !== null && to.visibility !== null
+    from.visibility !== null && to.visibility !== null //if visibility is not null, blend it, otherwise return null
       ? lerp(from.visibility, to.visibility, t)
       : null
 

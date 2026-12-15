@@ -53,7 +53,7 @@ export function ForecastView({ location, forecast }: ForecastViewProps) {
           lon={location.lon}
           elevation={forecast.elevation}
           weather={weather}
-          onIonError={handleIonError}
+          onIonError={handleIonError} // Callback to handle Cesium ion errors, OpenStreetMap tiles are used as fallback
         />
 
         <div className={styles.overlay}>
@@ -79,7 +79,7 @@ export function ForecastView({ location, forecast }: ForecastViewProps) {
               </Notice>
             )}
             {!ionToken && (
-              <Notice>3D-Gelände nicht verfügbar – kein Cesium-Token konfiguriert</Notice>
+              <Notice>3D-Gelände nicht verfügbar – kein Cesium-Token konfiguriert</Notice> //When IonToken not available
             )}
             {ionFailed && (
               <Notice>

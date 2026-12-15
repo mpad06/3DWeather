@@ -15,7 +15,7 @@ const MAX_FOG = 0.85
  * visibility. The factor is a design choice: with 1 the city would already
  * vanish in light haze, because the camera starts several kilometres away.
  */
-const RANGE_FACTOR = 2
+const RANGE_FACTOR = 2 //fog starts further away!
 /** Humidity (%) above which the air counts as hazy when the forecast has no visibility value. */
 const HAZE_HUMIDITY = 95
 
@@ -76,9 +76,9 @@ function effectiveVisibility(weather: HourlyWeather): number {
   } else {
     visibility = CLEAR_VISIBILITY
     if (weather.humidity > HAZE_HUMIDITY) {
-      // 95 % humidity: clear … 100 % humidity: only 60 % of the clear-air value
+      // 95 % HUMIDITY: clear … 100 % humidity: only 60 % of the clear-air value
       const haze = (weather.humidity - HAZE_HUMIDITY) / (100 - HAZE_HUMIDITY)
-      visibility *= lerp(1, 0.6, haze)
+      visibility *= lerp(1, 0.6, haze) //lerp to interpolate values for fog strength
     }
   }
   // WMO codes 45 and 48 mean fog, which is defined as visibility below 1 km.

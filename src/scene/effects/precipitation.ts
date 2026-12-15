@@ -111,7 +111,7 @@ export function createPrecipitationEffect(viewer: Viewer): WeatherEffect {
   for (let i = 0; i < MAX_PARTICLES; i++) {
     particles.push({
       // The real position is set in animate(); hidden until it rains.
-      billboard: collection.add({ position: Cartesian3.ZERO, show: false }),
+      billboard: collection.add({ position: Cartesian3.ZERO, show: false }), //Cartesian3.ZERO is a point at the origin of the coordinate system (0, 0, 0), it is used as a placeholder
       local: new Cartesian3(
         lerp(-BOX.halfWidth, BOX.halfWidth, pseudoRandom(i * 3 + 1)),
         lerp(-BOX.halfHeight, BOX.halfHeight, pseudoRandom(i * 3 + 2)),
