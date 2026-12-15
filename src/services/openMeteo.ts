@@ -5,10 +5,11 @@ import type { Forecast, HourlyWeather } from '../types/weather'
  * The API is free for non-commercial use and needs no API key.
  * Documentation: https://open-meteo.com/en/docs
  */
-const API_URL = 'https://api.open-meteo.com/v1/forecast'
+//1
+const API_URL = 'https://api.open-meteo.com/v1/forecast' // Adresse des Wetterservers
 
 /** Hourly variables we request. The names are defined by Open-Meteo. */
-const HOURLY_VARIABLES = [
+const HOURLY_VARIABLES = [ // Liste der Werte, die wir pro Stunde anfragen (21 Stück)
   'temperature_2m',
   'apparent_temperature',
   'relative_humidity_2m',
@@ -30,19 +31,21 @@ const HOURLY_VARIABLES = [
   'freezing_level_height',
   'cape',
   'sunshine_duration',
-] as const
+] as const //Liste ist fest, TypeScript kennt jeden Namen genau
 
-type HourlyVariable = (typeof HOURLY_VARIABLES)[number]
+
+
+type HourlyVariable = (typeof HOURLY_VARIABLES)[number] // Typ = einer der 21 Namen aus der Liste oben
 
 /** A column of values, one per hour. Open-Meteo sends null for missing values. */
-type Column = (number | null)[]
+type Column = (number | null)[] // eine Spalte: Liste von Zahlen, eine pro Stunde (null = fehlt)
 
 /**
  * Shape of a successful response (only the fields we use).
  * Open-Meteo returns the hourly data column-wise: one array per variable.
  */
-type OpenMeteoResponse = {
-  elevation: number
+type OpenMeteoResponse = { // so sieht eine erfolgreiche Antwort aus:
+  elevation: number  // Höhe des Ortes über dem Meer
   timezone: string
   /** Difference between local time at the location and UTC in seconds */
   utc_offset_seconds: number
@@ -51,14 +54,16 @@ type OpenMeteoResponse = {
 }
 
 /** Shape of an error response, e.g. for an invalid latitude. */
-type OpenMeteoError = {
+type OpenMeteoError = { // so sieht eine Fehlerantwort aus:
   error: true
   reason: string
 }
 
 /** Builds the request URL for a 48-hour forecast of the DWD ICON model. */
-export function buildForecastUrl(lat: number, lon: number): string {
-  const params = new URLSearchParams({
+//2
+// baut die komplette Anfrage-Adresse
+export function buildForecastUrl(lat: number, lon: number): string { 
+  const params = new URLSearchParams({ // Parameter, die hinter das "?" kommen
     latitude: String(lat),
     longitude: String(lon),
     // DWD ICON-D2 (2 km grid) blended with ICON-EU/Global where D2 has no data
@@ -71,22 +76,25 @@ export function buildForecastUrl(lat: number, lon: number): string {
     timezone: 'auto',
     wind_speed_unit: 'kmh',
   })
-  return `${API_URL}?${params}`
+  return `${API_URL}?${params}` // Adresse + "?" + Parameter zusammensetzen
 }
 
+//3
 /** Type guard: is the JSON body an Open-Meteo error object? */
-function isApiError(body: unknown): body is OpenMeteoError {
+// prüft: ist die Antwort ein Fehler vom Server?
+function isApiError(body: unknown): body is OpenMeteoError { 
   return (
-    typeof body === 'object' &&
-    body !== null &&
-    'error' in body &&
-    body.error === true &&
-    'reason' in body &&
-    typeof body.reason === 'string'
-  )
+    typeof body === 'object' && // ist es ein Objekt?
+    body !== null && // und nicht leer?
+    'error' in body && // hat es ein Feld "error"?
+    body.error === true && // ist "error" gleich true?
+    'reason' in body && // hat es ein Feld "reason"?
+    typeof body.reason === 'string' // ist "reason" ein Text?
+  ) // nur wenn ALLES stimmt (&& = und) → true
 }
 
 /** Minimal structure check before we trust the response. */
+// prüft: sind das echte Wetterdaten?
 function isForecastResponse(body: unknown): body is OpenMeteoResponse {
   return (
     typeof body === 'object' &&
@@ -105,12 +113,15 @@ function isForecastResponse(body: unknown): body is OpenMeteoResponse {
  * much easier to use in components: hours[5].temperature instead of
  * hourly.temperature_2m[5].
  */
+
+//4
+//macht aus Server-Antwort unsere Wetterdaten
 function toForecast(data: OpenMeteoResponse): Forecast {
-  const { hourly, daily } = data
-  // Missing values (null) become 0 so the rest of the app can rely on numbers.
+  const { hourly, daily } = data // Stundenwerte und Tageswerte herausnehmen
+  //Wert aus Spalte holen, fehlt er → 0
   const at = (column: Column, index: number) => column[index] ?? 0
 
-  const hours: HourlyWeather[] = hourly.time.map((time, i) => ({
+  const hours: HourlyWeather[] = hourly.time.map((time, i) => ({ //Objekt bauen für jede Uhrzeit
     time,
     // "2026-11-11T14:00" is local time. Reading it as UTC and subtracting the
     // UTC offset of the location gives the real moment in time.
@@ -134,20 +145,20 @@ function toForecast(data: OpenMeteoResponse): Forecast {
     windSpeed: at(hourly.wind_speed_10m, i),
     windDirection: at(hourly.wind_direction_10m, i),
     windGusts: at(hourly.wind_gusts_10m, i),
-    isDay: at(hourly.is_day, i) === 1,
+    isDay: at(hourly.is_day, i) === 1, // 1 → true (Tag), 0 → false (Nacht)
     daylight: at(hourly.is_day, i),
     freezingLevelHeight: at(hourly.freezing_level_height, i),
     cape: at(hourly.cape, i),
     sunshineDuration: at(hourly.sunshine_duration, i),
   }))
 
-  const days = daily.time.map((date, i) => ({
+  const days = daily.time.map((date, i) => ({ // für jeden Tag ein Objekt
     date,
     sunrise: daily.sunrise[i],
     sunset: daily.sunset[i],
   }))
 
-  return { elevation: data.elevation, timezone: data.timezone, hours, days }
+  return { elevation: data.elevation, timezone: data.timezone, hours, days } //fertige Wetterdaten zurückgeben
 }
 
 /**
@@ -157,42 +168,44 @@ function toForecast(data: OpenMeteoResponse): Forecast {
  * @throws Error with a German message that can be shown to the user.
  *         A cancelled request throws the browser's own "AbortError".
  */
-export async function fetchForecast(
+//5
+export async function fetchForecast( // fragt den Server, gibt Wetterdaten zurück
   lat: number,
   lon: number,
   signal?: AbortSignal,
 ): Promise<Forecast> {
-  let response: Response
+  let response: Response // Antwort des Servers rein
   try {
-    response = await fetch(buildForecastUrl(lat, lon), { signal })
-  } catch (error) {
-    // Pass a cancellation on unchanged; everything else is a network problem.
-    if (error instanceof DOMException && error.name === 'AbortError') throw error
-    throw new Error('Der Wetterdienst ist nicht erreichbar. Bitte prüfe deine Internetverbindung.', {
+    response = await fetch(buildForecastUrl(lat, lon), { signal }) // Anfrage abschicken und warten
+  } catch (error) { //Anfrage hat gar nicht geklappt:
+    if (error instanceof DOMException && error.name === 'AbortError') throw error //abgebrochen → einfach weiterreichen
+    // sonst: kein Netz
+    throw new Error('Der Wetterdienst ist nicht erreichbar. Bitte prüfe deine Internetverbindung.', { 
       cause: error,
     })
   }
 
   // Error responses are JSON too, so read the body before checking the status.
-  let body: unknown
+  let body: unknown //Inhalt kommt rein
   try {
-    body = await response.json()
-  } catch (error) {
-    if (error instanceof DOMException && error.name === 'AbortError') throw error
+    body = await response.json() //Antwortet als JSON
+  } catch (error) { //JSON war kaputt:
+    if (error instanceof DOMException && error.name === 'AbortError') throw error // abgebrochen → weiterreichen
+    //unlesbar
     throw new Error(`Der Wetterdienst hat eine unlesbare Antwort gesendet (HTTP ${response.status}).`, {
       cause: error,
     })
   }
 
-  if (isApiError(body)) {
-    throw new Error(`Der Wetterdienst meldet einen Fehler: ${body.reason}`)
+  if (isApiError(body)) { //Server meldet einen Fehler?
+    throw new Error(`Der Wetterdienst meldet einen Fehler: ${body.reason}`) // → mit Grund weitergeben
   }
-  if (!response.ok) {
-    throw new Error(`Der Wetterdienst meldet einen Fehler (HTTP ${response.status}).`)
+  if (!response.ok) { // HTTP-Status nicht okay?
+    throw new Error(`Der Wetterdienst meldet einen Fehler (HTTP ${response.status}).`) // → Fehler
   }
-  if (!isForecastResponse(body) || body.hourly.time.length === 0) {
-    throw new Error('Der Wetterdienst hat keine Vorhersagedaten geliefert.')
+  if (!isForecastResponse(body) || body.hourly.time.length === 0) { // keine echten Wetterdaten oder leer?
+    throw new Error('Der Wetterdienst hat keine Vorhersagedaten geliefert.') // -> Fehler
   }
 
-  return toForecast(body)
+  return toForecast(body) // alles gut → umformen und zurückgeben
 }

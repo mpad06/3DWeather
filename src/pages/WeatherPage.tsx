@@ -1,3 +1,4 @@
+//Imports beutze etwas von diesen Dateien
 import { useSearchParams } from 'react-router-dom'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { ForecastView } from '../components/ForecastView'
@@ -6,20 +7,18 @@ import { Spinner } from '../components/Spinner'
 import { useWeather } from '../hooks/useWeather'
 import { readLocation } from '../utils/location'
 
-/**
- * Weather page (/weather). Its job is the data flow up to the forecast:
- * URL search params → location → useWeather → one of four screens.
- */
+
 export default function WeatherPage() {
-  // The location lives in the URL, so the page can be reloaded and shared.
+  //Damit lesen wir die Stadt aus der Url
   const [searchParams] = useSearchParams()
   const location = readLocation(searchParams)
 
-  // Hooks must be called on every render, also without a valid location.
-  // With null the hook stays 'idle' and sends no request.
-  const weather = useWeather(location?.lat ?? null, location?.lon ?? null)
+  //hiermit anfordern wir die Wetterdaten
+  const weather = useWeather(location?.lat ?? null, location?.lon ?? null) //Kein Ort? -> null
 
+  //Fall 1: Die Stadt gibt es nicht
   if (!location) {
+    //Statt Wetterseite eine Fehlermeldung. Funktion beendet
     return (
       <FullPageMessage>
         <ErrorMessage
@@ -31,7 +30,9 @@ export default function WeatherPage() {
     )
   }
 
+  //Fall 2: Laden Fehlgeschlagen
   if (weather.status === 'error') {
+    //Das kommt zurück
     return (
       <FullPageMessage>
         <ErrorMessage
@@ -45,7 +46,9 @@ export default function WeatherPage() {
     )
   }
 
+  //Fall 3: Die Datenladen noch
   if (weather.status !== 'success') {
+    //Soalnge laden zeigt man Ladekreis mit Namen der Stadt
     return (
       <FullPageMessage>
         <Spinner label={`Vorhersage für ${location.name} wird geladen …`} />
@@ -53,8 +56,7 @@ export default function WeatherPage() {
     )
   }
 
-  // The key creates a fresh ForecastView for every location, which resets
-  // its state (selected hour, playback) when the user switches the place.
+  //Fall 4: Alles hat geklappt
   return (
     <ForecastView
       key={`${location.lat},${location.lon}`}
@@ -63,3 +65,6 @@ export default function WeatherPage() {
     />
   )
 }
+
+
+//weatherpage
